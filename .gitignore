@@ -1,5 +1,9 @@
 .github
 .mypy_cache
 .venv
+=
+allure-report
+logs
+reports
 
 __pycache__
