@@ -5,6 +5,8 @@ name: OnlineFakeStoreAPI CICD
 on:
   # a manually initiated trigger through the GitHub Actions UI, just to get something working for the pluralsight course
   workflow_dispatch:
+  push:
+    branches: ['master']
 
 jobs:
   Echo-Messages:
