@@ -8,14 +8,22 @@ on:
   push:
     branches: ['master']
 
+# the 'meat' of the pipeline
+#A workflow is a collection of one or more jobs
 jobs:
-  Echo-Messages:
-    runs-on: ubuntu-latest
+  Echo-Messages: #name of the job to be run
+    # #runs-on defines what machine the build is run on. 
+    # You can specify the OS, OS version, or even that it is self-hosted rather than using GitHub hosted runners on Virtual machines
+    # When using GH runner images, you can check the runner-images repository to check the list of installed software for that image (e.g. if/what version of pip it has)
+    #if sth is missing, you'll need to install and configure whatever is missing during the build process
+    runs-on: ubuntu-latest 
     steps:
+      # run command - executes the command in the default shell for the VM
       - run: echo "🎉 The job was automatically triggered by a ${{ github.event_name }} event."
       - run: echo "🐧 This job is now running on a ${{ runner.os }} server hosted by GitHub!"
       - run: echo "🔎 The name of your branch is ${{ github.ref }} and your repository is ${{ github.repository }}."
       - name: Check out repository code
+      #uses configuration - a prepackaged set of steps which acts as a unit called an action which is provided by GitHub
         uses: actions/checkout@v6
       - run: echo "💡 The ${{ github.repository }} repository has been cloned to the runner."
       - run: echo "🖥️ The workflow is now ready to test your code on the runner."
@@ -23,3 +31,24 @@ jobs:
         run: |
           ls ${{ github.workspace }}
       - run: echo "🍏 This job's status is ${{ job.status }}." 
+  build:
+    # #runs-on defines what machine the build is run on. 
+    # You can specify the OS, OS version, or even that it is self-hosted rather than using GitHub hosted runners on Virtual machines
+    # When using GH runner images, you can check the runner-images repository to check the list of installed software for that image (e.g. if/what version of pip it has)
+    # if sth is missing, you'll need to install and configure whatever is missing during the build process
+    runs-on: ubuntu-latest 
+    # individual commands to be run
+    steps:
+      - uses: actions/checkout@v4
+
+      #not required. 
+      - name: setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version:10.0.x
+      - name: Restore dependencies
+        run: pip install -r requirements.txt
+      #This would be a build command but hey it's Python
+      # - name: build
+      #   run: dotnet build --no-restore
+      - run: ls routes
