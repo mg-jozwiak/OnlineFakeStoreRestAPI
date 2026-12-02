@@ -44,8 +44,8 @@ jobs:
       #not required. 
       - name: setup .NET
         uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version:10.0.x
+        with: 
+          dotnet-version: 10.0.x
       - name: Restore dependencies
         run: pip install -r requirements.txt
       #This would be a build command but hey it's Python
